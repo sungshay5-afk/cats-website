@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cat World — Complete Guide</title>
+<style>
+body { font-family: Arial, sans-serif; background:#e1f3fa; margin:0; padding:0; }
+header { text-align:center; padding:20px; position:relative; }
+header img { max-width:20%; height:auto; border-radius:12px; margin-bottom:10px; }
+header h1 { margin:10px 0; color:#444; }
+.navbar { display:flex; justify-content:center; margin-top:15px; background:#333; padding:10px; border-radius:8px; }
+.navbar button { background:#555; color:white; border:none; margin:0 8px; padding:10px 18px; border-radius:6px; cursor:pointer; transition:background 0.3s; font-weight:bold; }
+.navbar button.active { background:#ff6f61; }
+.navbar button:hover { background:#777; }
+.section { display:none; padding:20px; border-top:3px solid #ccc; margin-top:20px; }
+.section.active { display:block; }
+.cat-list { list-style:none; padding:0; }
+.cat-list li { margin:10px 0; }
+.cat-list button { background:#ff6f61; color:white; border:none; padding:10px 16px; border-radius:6px; cursor:pointer; transition:background 0.3s; }
+.cat-list button.active { background:#ff9671; }
+.cat-list button:hover { background:#ff9671; }
+.cat-info { max-height:0; overflow:hidden; margin-top:5px; padding:0 12px; border-radius:10px; color:white; background:#333; box-shadow:0 4px 10px rgba(0,0,0,0.2); transform-origin:top; transition:max-height 0.5s ease, padding 0.3s ease, opacity 0.3s ease; opacity:0; }
+.cat-info.show { max-height:500px; padding:12px; opacity:1; }
+.cat-info img { max-width:200px; display:block; margin:10px 0; border-radius:8px; }
+.warning { color:red; font-weight:bold; margin-bottom:10px; }
+.help { color:deeppink; font-weight:bold; margin-bottom:20px; }
+hr { border:none; border-top:2px solid #ccc; margin:15px 0; }
+/* === Responsive Styles === */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column; /* Menu buttons stack vertically */
+    align-items: center;
+  }
+
+  .navbar button {
+    margin: 5px 0;
+    width: 90%; /* Buttons stretch a bit */
+  }
+
+  .cat-info {
+    max-width: 100%;
+    padding: 10px;
+  }
+
+  .cat-info img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  header img {
+    max-height: 250px;
+    width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 20px;
+  }
+  .navbar button {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+}
+  /* existing CSS here *
+  /* ===== Responsive Styles ===== */
+  @media (max-width: 768px) {
+    .navbar {
+      flex-direction: column;
+      align-items: center;
+    }
+    .navbar button {
+      margin: 5px 0;
+      width: 90%;
+    }
+    .cat-info img {
+      max-width: 100%;
+      height: auto;
+    }
+    header img {
+      max-height: 250px;
+      width: auto;
+    }
+
+    /* optional scrollable list for mobile */
+    .cat-list {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    #rare {
+  background: #ffe6f0;  /* light pink */
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+#wild {
+  background: #e6f7ff;  /* light blue */
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+#extinct {
+  background: #f9e6ff;  /* light purple */
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+#everywhere {
+  background: #fffbe6;  /* light yellow */
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 20px;
+}
+.cat-info img:hover {
+  transform: scale(1.05); /* slightly enlarge image */
+  transition: transform 0.3s ease; /* smooth animation */
+}
+.cat-list button:hover {
+  background-color: #ff7f91; /* change button color */
+  transform: scale(1.02);     /* slightly grow button */
+  transition: all 0.3s ease;  /* smooth effect */
+}
+.section:hover {
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2); /* subtle shadow */
+  transition: box-shadow 0.3s ease;
+}
+
+}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="https://images.pexels.com/photos/17012829/pexels-photo-17012829.jpeg" alt="Family of Cats">
+  <h1>🐾 Cat World — Complete Guide 🐾</h1>
+  <p style="color:#555;">Learn about rare, wild, extinct, and common cats with images and videos!</p>
+</header>
+
+<div class="navbar">
+  <button class="active" onclick="showSection('rare')">Rare Cats</button>
+  <button onclick="showSection('wild')">Wild Cats</button>
+  <button onclick="showSection('extinct')">Extinct Cats</button>
+  <button onclick="showSection('everywhere')">Everywhere Cats</button>
+</div>
+
+<!-- ======================= RARE CATS ======================= -->
+<div id="rare" class="section active">
+  <div class="warning">⚠️ Please do not hurt cats!</div>
+  <div class="help">💖 Help them with love, care, and protection.</div>
+  <ul class="cat-list">
+    <li><button onclick="showCat('ashera')">1. Ashera</button>
+      <div class="cat-info" id="ashera"><p>Ashera cats, a breed developed by mixing serval, domestic cats, and potentially other breeds, appear with spots and strong stripes with variety of colours, including black, silver tabby, brown tabby, and light gray. Their fur is typically speckled with small spots, appearing in black or brown..</p><img src="https://images.pexels.com/photos/6796610/pexels-photo-6796610.jpeg" alt="Ashera"><a href="https://www.youtube.com/results?search_query=Ashera+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('serval')">2. Serval</button>
+      <div class="cat-info" id="serval"><p>The serval is a wild small cat native to Africa. It is widespread in sub-Saharan countries, where it inhabits grasslands, wetlands, moorlands and bamboo thickets. Across its range, it occurs in protected areas, and hunting it is either prohibited or regulated in range countries.</p><img src="https://images.pexels.com/photos/18965066/pexels-photo-18965066.jpeg" alt="Serval"><a href="https://www.youtube.com/results?search_query=Serval+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('turkishvan')">3. Turkish Van</button>
+      <div class="cat-info" id="turkishvan"><p>The Turkish Van is a semi-long-haired, standardised breed of domestic cat, which was developed in the United Kingdom from a selection of cats obtained from various cities of modern Turkey, especially southeast Turkey.</p><img src="https://placekitten.com/200/203" alt="Turkish Van"><a href="https://www.youtube.com/results?search_query=Turkish+Van+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('lykoi')">4. Lykoi</button>
+      <div class="cat-info" id="lykoi"><p>Lykoi is called the werewolf cat, partially hairless with roaning coat.</p><img src="https://placekitten.com/200/204" alt="Lykoi"><a href="https://www.youtube.com/results?search_query=Lykoi+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('peterbald')">5. Peterbald</button>
+      <div class="cat-info" id="peterbald"><p>Elegant Russian breed; can be hairless or short coat.</p><img src="https://placekitten.com/200/205" alt="Peterbald"><a href="https://www.youtube.com/results?search_query=Peterbald+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('sokoke')">6. Sokoke</button>
+      <div class="cat-info" id="sokoke"><p>Rare natural breed from Kenya with distinctive coat patterns.</p><img src="https://placekitten.com/200/206" alt="Sokoke"><a href="https://www.youtube.com/results?search_query=Sokoke+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('khaomanee')">7. Khao Manee</button>
+      <div class="cat-info" id="khaomanee"><p>White cat from Thailand with sometimes odd-colored eyes.</p><img src="https://placekitten.com/200/207" alt="Khao Manee"><a href="https://www.youtube.com/results?search_query=Khao+Manee+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('donskoy')">8. Donskoy</button>
+      <div class="cat-info" id="donskoy"><p>Russian hairless breed, similar to the Sphynx.</p><img src="https://placekitten.com/200/208" alt="Donskoy"><a href="https://www.youtube.com/results?search_query=Donskoy+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('laperm')">9. LaPerm</button>
+      <div class="cat-info" id="laperm"><p>Curly coat; unique curly-haired breed.</p><img src="https://placekitten.com/200/209" alt="LaPerm"><a href="https://www.youtube.com/results?search_query=LaPerm+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('korat')">10. Korat</button>
+      <div class="cat-info" id="korat"><p>Graceful silver-blue breed from Thailand with bright green eyes.</p><img src="https://placekitten.com/200/210" alt="Korat"><a href="https://www.youtube.com/results?search_query=Korat+cat" target="_blank">Watch Video</a></div></li>
+  </ul>
+</div>
+
+<!-- ======================= WILD CATS ======================= -->
+<div id="wild" class="section">
+  <div class="warning">⚠️ Wild cats deserve respect!</div>
+  <div class="help">🌱 Protect habitats and support wildlife conservation.</div>
+  <ul class="cat-list">
+    <li><button onclick="showCat('lion')">1. Lion</button>
+      <div class="cat-info" id="lion"><p>Lions are social and powerful, living in Africa and Asia.</p><img src="https://placekitten.com/200/211" alt="Lion"><a href="https://www.youtube.com/results?search_query=lion" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('tiger')">2. Tiger</button>
+      <div class="cat-info" id="tiger"><p>Tigers are the largest big cats, orange with black stripes.</p><img src="https://placekitten.com/200/212" alt="Tiger"><a href="https://www.youtube.com/results?search_query=tiger" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('leopard')">3. Leopard</button>
+      <div class="cat-info" id="leopard"><p>Leopards are stealthy and adaptable, with spotted coats.</p><img src="https://placekitten.com/200/213" alt="Leopard"><a href="https://www.youtube.com/results?search_query=leopard" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('cheetah')">4. Cheetah</button>
+      <div class="cat-info" id="cheetah"><p>The fastest land cat, known for speed and tear-stripe markings.</p><img src="https://placekitten.com/200/214" alt="Cheetah"><a href="https://www.youtube.com/results?search_query=cheetah" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('jaguar')">5. Jaguar</button>
+      <div class="cat-info" id="jaguar"><p>Jaguars are powerful big cats from the Americas with spotted coats.</p><img src="https://placekitten.com/200/215" alt="Jaguar"><a href="https://www.youtube.com/results?search_query=jaguar" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('cougar')">6. Cougar</button>
+      <div class="cat-info" id="cougar"><p>Also called mountain lion, large cat found in the Americas.</p><img src="https://placekitten.com/200/216" alt="Cougar"><a href="https://www.youtube.com/results?search_query=cougar" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('ocelot')">7. Ocelot</button>
+      <div class="cat-info" id="ocelot"><p>Small spotted wild cat from South America, very elusive.</p><img src="https://placekitten.com/200/217" alt="Ocelot"><a href="https://www.youtube.com/results?search_query=ocelot" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('bobcat')">8. Bobcat</button>
+      <div class="cat-info" id="bobcat"><p>Medium-sized wild cat native to North America, short tail.</p><img src="https://placekitten.com/200/218" alt="Bobcat"><a href="https://www.youtube.com/results?search_query=bobcat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('caracal')">9. Caracal</button>
+      <div class="cat-info" id="caracal"><p>Medium wild cat with tufted ears, found in Africa and Asia.</p><img src="https://placekitten.com/200/219" alt="Caracal"><a href="https://www.youtube.com/results?search_query=caracal" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('servalwild')">10. Serval Wild</button>
+      <div class="cat-info" id="servalwild"><p>African wild serval, long legs and ears for hunting.</p><img src="https://placekitten.com/200/220" alt="Serval Wild"><a href="https://www.youtube.com/results?search_query=wild+serval" target="_blank">Watch Video</a></div></li>
+  </ul>
+</div>
+
+<!-- ======================= EXTINCT CATS ======================= -->
+<div id="extinct" class="section">
+  <div class="warning">⚠️ These cats no longer exist.</div>
+  <div class="help">🌱 Learn history and support conservation of their relatives.</div>
+  <ul class="cat-list">
+    <li><button onclick="showCat('saber')">1. Saber-Tooth</button>
+      <div class="cat-info" id="saber"><p>Extinct large predator with huge canine teeth.</p><img src="https://placekitten.com/200/221" alt="Saber-Tooth"><a href="https://www.youtube.com/results?search_query=saber+tooth+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('americanlion')">2. American Lion</button>
+      <div class="cat-info" id="americanlion"><p>Largest lion species ever, from North America.</p><img src="https://placekitten.com/200/222" alt="American Lion"><a href="https://www.youtube.com/results?search_query=american+lion+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('scimitar')">3. Scimitar Cat</button>
+      <div class="cat-info" id="scimitar"><p>Sabre-tooth cat with curved canines from Asia and Europe.</p><img src="https://placekitten.com/200/223" alt="Scimitar Cat"><a href="https://www.youtube.com/results?search_query=scimitar+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('europelion')">4. European Cave Lion</button>
+      <div class="cat-info" id="europelion"><p>Extinct large lion species found in Europe.</p><img src="https://placekitten.com/200/224" alt="European Cave Lion"><a href="https://www.youtube.com/results?search_query=european+cave+lion" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('giantlynx')">5. Giant Lynx</button>
+      <div class="cat-info" id="giantlynx"><p>Extinct large lynx species from Europe.</p><img src="https://placekitten.com/200/225" alt="Giant Lynx"><a href="https://www.youtube.com/results?search_query=giant+lynx" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('dirkfelid')">6. Dirk Felid</button>
+      <div class="cat-info" id="dirkfelid"><p>Mysterious extinct wild cat species.</p><img src="https://placekitten.com/200/226" alt="Dirk Felid"><a href="https://www.youtube.com/results?search_query=dirk+felid" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('pantheraattica')">7. Panthera Attica</button>
+      <div class="cat-info" id="pantheraattica"><p>Ancient extinct big cat relative.</p><img src="https://placekitten.com/200/227" alt="Panthera Attica"><a href="https://www.youtube.com/results?search_query=panthera+attica" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('leo spelaeus')">8. Cave Lion Small</button>
+      <div class="cat-info" id="leospelaeus"><p>Small cave lion subspecies, extinct.</p><img src="https://placekitten.com/200/228" alt="Cave Lion Small"><a href="https://www.youtube.com/results?search_query=cave+lion" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('praeone')">9. Praeone</button>
+      <div class="cat-info" id="praeone"><p>Extinct cat ancestor.</p><img src="https://placekitten.com/200/229" alt="Praeone"><a href="https://www.youtube.com/results?search_query=praeone+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('homofelix')">10. Homo Felix</button>
+      <div class="cat-info" id="homofelix"><p>Ancient extinct cat species.</p><img src="https://placekitten.com/200/230" alt="Homo Felix"><a href="https://www.youtube.com/results?search_query=homo+felix+cat" target="_blank">Watch Video</a></div></li>
+  </ul>
+</div>
+
+<!-- ======================= EVERYWHERE CATS ======================= -->
+<div id="everywhere" class="section">
+  <div class="warning">⚠️ Common cats also deserve love!</div>
+  <div class="help">💖 Take care of cats in your neighborhood and shelters.</div>
+  <ul class="cat-list">
+    <li><button onclick="showCat('persian')">1. Persian</button>
+      <div class="cat-info" id="persian"><p>Long-haired popular cat breed, calm and affectionate.</p><img src="https://placekitten.com/200/231" alt="Persian"><a href="https://www.youtube.com/results?search_query=persian+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('siamese')">2. Siamese</button>
+      <div class="cat-info" id="siamese"><p>Sleek, vocal breed with striking blue eyes.</p><img src="https://placekitten.com/200/232" alt="Siamese"><a href="https://www.youtube.com/results?search_query=siamese+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('mainecoon')">3. Maine Coon</button>
+      <div class="cat-info" id="mainecoon"><p>Large, friendly cat breed, great with families.</p><img src="https://placekitten.com/200/233" alt="Maine Coon"><a href="https://www.youtube.com/results?search_query=maine+coon+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('ragdoll')">4. Ragdoll</button>
+      <div class="cat-info" id="ragdoll"><p>Gentle, floppy cat breed that loves cuddles.</p><img src="https://placekitten.com/200/234" alt="Ragdoll"><a href="https://www.youtube.com/results?search_query=ragdoll+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('britishshorthair')">5. British Shorthair</button>
+      <div class="cat-info" id="britishshorthair"><p>Round-faced, calm and friendly domestic breed.</p><img src="https://placekitten.com/200/235" alt="British Shorthair"><a href="https://www.youtube.com/results?search_query=british+shorthair+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('bengal')">6. Bengal</button>
+      <div class="cat-info" id="bengal"><p>Exotic spotted coat, active and playful cat.</p><img src="https://placekitten.com/200/236" alt="Bengal"><a href="https://www.youtube.com/results?search_query=bengal+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('sphynx')">7. Sphynx</button>
+      <div class="cat-info" id="sphynx"><p>Hairless breed, friendly and social.</p><img src="https://placekitten.com/200/237" alt="Sphynx"><a href="https://www.youtube.com/results?search_query=sphynx+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('abyssinian')">8. Abyssinian</button>
+      <div class="cat-info" id="abyssinian"><p>Short-haired, active and playful cat breed.</p><img src="https://placekitten.com/200/238" alt="Abyssinian"><a href="https://www.youtube.com/results?search_query=abyssinian+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('norwegianforest')">9. Norwegian Forest</button>
+      <div class="cat-info" id="norwegianforest"><p>Large, long-haired, friendly breed from Norway.</p><img src="https://placekitten.com/200/239" alt="Norwegian Forest"><a href="https://www.youtube.com/results?search_query=norwegian+forest+cat" target="_blank">Watch Video</a></div></li>
+    <li><button onclick="showCat('oriental')">10. Oriental</button>
+      <div class="cat-info" id="oriental"><p>Sleek, elegant breed with long body and big ears.</p><img src="https://placekitten.com/200/240" alt="Oriental"><a href="https://www.youtube.com/results?search_query=oriental+cat" target="_blank">Watch Video</a></div></li>
+  </ul>
+</div>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('.section').forEach(sec=>sec.classList.remove('active'));
+  document.querySelectorAll('.navbar button').forEach(btn=>btn.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelector(`.navbar button[onclick="showSection('${id}')"]`).classList.add('active');
+}
+function showCat(id){
+  const sel=document.getElementById(id);
+  const btn=Array.from(document.querySelectorAll('.cat-list button')).find(b=>b.getAttribute('onclick')===`showCat('${id}')`);
+  if(sel.classList.contains('show')){ sel.classList.remove('show'); btn.classList.remove('active'); }
+  else{
+    document.querySelectorAll('.cat-info').forEach(el=>el.classList.remove('show'));
+    document.querySelectorAll('.cat-list button').forEach(b=>b.classList.remove('active'));
+    sel.classList.add('show'); btn.classList.add('active');
+  }
+}
+</script>
+
+</body>
+</html>
